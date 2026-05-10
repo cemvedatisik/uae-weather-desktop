@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tomorrow's Weather — UAE</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Tomorrow</h1>
+        <p class="subtitle" id="locationLabel">United Arab Emirates</p>
+      </header>
+
+      <div class="picker-row">
+        <label class="picker-label" for="emirateSelect">Emirate</label>
+        <select id="emirateSelect" class="emirate-select" aria-label="Choose emirate"></select>
+      </div>
+
+      <main class="card" id="mainCard" aria-live="polite">
+        <div class="state state--loading" id="stateLoading">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading forecast…</p>
+        </div>
+
+        <div class="state state--error hidden" id="stateError">
+          <p class="error-msg" id="errorMessage"></p>
+          <button type="button" class="btn" id="retryBtn">Try again</button>
+        </div>
+
+        <div class="state state--content hidden" id="stateContent">
+          <div class="date-row" id="tomorrowDate"></div>
+          <div class="hero">
+            <span class="weather-icon" id="weatherIcon" aria-hidden="true"></span>
+            <div class="hero-text">
+              <p class="condition" id="conditionText"></p>
+              <p class="temps">
+                <span id="tempHigh"></span>
+                <span class="temp-sep">/</span>
+                <span id="tempLow" class="temp-low"></span>
+              </p>
+            </div>
+          </div>
+          <ul class="details">
+            <li>
+              <span class="label">Precipitation chance</span>
+              <span class="value" id="precipChance"></span>
+            </li>
+            <li>
+              <span class="label">Max wind</span>
+              <span class="value" id="windMax"></span>
+            </li>
+          </ul>
+          <p class="footnote" id="sourceNote"></p>
+        </div>
+      </main>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

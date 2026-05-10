@@ -1,0 +1,13 @@
+{
+  "name": "weather-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tomorrow's weather forecast for your current location",
+  "main": "main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.4.1"
+  }
+}
